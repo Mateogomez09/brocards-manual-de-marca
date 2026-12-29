@@ -495,13 +495,15 @@ function createLidTopTextures(
   ctx.lineWidth = 4;
   ctx.strokeRect(86, 86, W - 172, H - 172);
 
-  // Logo B-C ultra nítido en negro tinta (#0A0A0C)
-  drawBCLogoOnCanvas(ctx, W / 2 - 285, H / 2 - 190, 570, '#0A0A0C', '#0A0A0C');
+  // Wordmark BRO-CARD ultra nítido en negro tinta (#0A0A0C)
+  ctx.fillStyle = '#0A0A0C';
+  ctx.font = '700 170px "Plus Jakarta Sans", sans-serif';
+  drawSpacedText(ctx, 'BRO-CARD', W / 2, H / 2 - 40, 6);
 
   // Subtítulo MEMORIES en rosa #FF81F3
   ctx.fillStyle = '#FF81F3';
   ctx.font = '700 68px "Plus Jakarta Sans", sans-serif';
-  drawSpacedText(ctx, 'MEMORIES', W / 2, H / 2 + 165, 26);
+  drawSpacedText(ctx, 'MEMORIES', W / 2, H / 2 + 120, 26);
 
   // 2. Normal map compuesto (tapa base + estampado ligero en logo)
   const nCanvas = document.createElement('canvas');
@@ -527,10 +529,12 @@ function createLidTopTextures(
     rCtx.fillStyle = rPat;
     rCtx.fillRect(0, 0, W, H);
   }
-  drawBCLogoOnCanvas(rCtx, W / 2 - 285, H / 2 - 190, 570, 'rgb(158,158,158)', 'rgb(158,158,158)');
+  rCtx.fillStyle = 'rgb(158,158,158)';
+  rCtx.font = '700 170px "Plus Jakarta Sans", sans-serif';
+  drawSpacedText(rCtx, 'BRO-CARD', W / 2, H / 2 - 40, 6);
   rCtx.fillStyle = 'rgb(158,158,158)';
   rCtx.font = '700 68px "Plus Jakarta Sans", sans-serif';
-  drawSpacedText(rCtx, 'MEMORIES', W / 2, H / 2 + 165, 26);
+  drawSpacedText(rCtx, 'MEMORIES', W / 2, H / 2 + 120, 26);
 
   const map = new THREE.CanvasTexture(cCanvas);
   map.colorSpace = THREE.SRGBColorSpace;
