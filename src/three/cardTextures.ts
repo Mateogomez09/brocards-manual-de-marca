@@ -154,8 +154,17 @@ export function generateCardTextures(
     ctx.roundRect(56, 56, TEX_W - 112, TEX_H - 112, 44);
     ctx.stroke();
 
-    // Monograma B-C arriba izquierda
-    drawBCLogoOnCanvas(ctx, 118, 102, 265, gInk, gAccent);
+    // Wordmark BRO-CARD arriba izquierda (con guion en acento)
+    ctx.textAlign = 'left';
+    ctx.font = '700 54px "Plus Jakarta Sans", sans-serif';
+    ctx.fillStyle = gInk;
+    ctx.fillText('BRO', 118, 158);
+    const broW = ctx.measureText('BRO').width;
+    ctx.fillStyle = gAccent;
+    ctx.fillText('-', 118 + broW + 2, 156);
+    const dashW = ctx.measureText('-').width;
+    ctx.fillStyle = gInk;
+    ctx.fillText('CARD', 118 + broW + dashW + 4, 158);
 
     // Abajo derecha: MEMORIES en rosa (#FF81F3) o blanco puro sobre tarjeta rosa + etiqueta personalizada
     ctx.fillStyle = gAccent;
