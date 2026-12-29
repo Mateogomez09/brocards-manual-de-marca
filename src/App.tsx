@@ -58,6 +58,13 @@ export const App: React.FC = () => {
     if (clamped !== 3) setHighlightLayer(null);
   }, []);
 
+  // Limpiar el resaltado de capas NFC cuando no estamos asentados en Escena 04
+  useEffect(() => {
+    if (activeIndex !== 3 || split.panelOpacity < 0.85) {
+      setHighlightLayer((prev) => (prev !== null ? null : prev));
+    }
+  }, [activeIndex, split.panelOpacity]);
+
   useEffect(() => {
     const onWheel = (e: WheelEvent) => {
       const target = e.target as HTMLElement | null;
@@ -179,7 +186,13 @@ export const App: React.FC = () => {
             width: `${curtainWidth}%`,
           }}
         >
-          <div className="split-content-scroll" style={{ opacity: split.panelOpacity }}>
+          <div
+            className="split-content-scroll"
+            style={{
+              opacity: split.panelOpacity,
+              pointerEvents: split.panelOpacity > 0.85 ? 'auto' : 'none',
+            }}
+          >
             {activeIndex === 1 && <Scene02Essence />}
             {activeIndex === 2 && (
               <Scene03Object
