@@ -1,5 +1,4 @@
 import * as THREE from 'three';
-import { drawBCLogoOnCanvas } from './cardTextures';
 
 function createRoundedRectPath(w: number, h: number, r: number): THREE.Path {
   const p = new THREE.Path();
@@ -610,7 +609,20 @@ function createCavityFloorTexture(maxAnisotropy: number): THREE.CanvasTexture {
   ctx.lineWidth = 3;
   ctx.strokeRect(210, 190, W - 420, H - 380);
 
-  drawBCLogoOnCanvas(ctx, W / 2 - 120, H / 2 - 72, 240, '#FFFFFF', '#FF81F3');
+  // Wordmark BRO-CARD (BRO y CARD en blanco, guion en #FF81F3)
+  ctx.font = '700 84px "Plus Jakarta Sans", sans-serif';
+  const broW = ctx.measureText('BRO').width;
+  const dashW = ctx.measureText('-').width;
+  const cardW = ctx.measureText('CARD').width;
+  const totalW = broW + dashW + cardW + 8;
+  const startX = W / 2 - totalW / 2;
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#FFFFFF';
+  ctx.fillText('BRO', startX, H / 2 - 4);
+  ctx.fillStyle = '#FF81F3';
+  ctx.fillText('-', startX + broW + 4, H / 2 - 6);
+  ctx.fillStyle = '#FFFFFF';
+  ctx.fillText('CARD', startX + broW + dashW + 8, H / 2 - 4);
 
   ctx.fillStyle = '#FF81F3';
   ctx.font = '600 24px "JetBrains Mono", monospace';
