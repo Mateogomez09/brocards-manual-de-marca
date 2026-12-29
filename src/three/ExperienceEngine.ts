@@ -333,13 +333,16 @@ export class ExperienceEngine {
         ? -0.82
         : -1.06;
 
-    // Constelación de recuerdos + ondas NFC
+    // Constelación de recuerdos + ondas NFC (solo cuando la tarjeta ya está cerrada en Escena 05)
+    const memoriesVis =
+      smoothstep(0.555, 0.595, this.currentProgress) *
+      (1 - smoothstep(0.635, 0.665, this.currentProgress));
     this.memories.group.position.copy(this.heroCard.group.position);
-    this.memories.update(dt, pose.memoriesVisibility, this.isSealed, this.elapsed);
+    this.memories.update(dt, memoriesVis, this.isSealed, this.elapsed);
 
     this.nfcWaves.group.position.copy(this.heroCard.group.position);
     this.nfcWaves.group.rotation.copy(this.heroCard.group.rotation);
-    this.nfcWaves.update(dt, pose.memoriesVisibility > 0.45 && !this.isSealed, this.elapsed);
+    this.nfcWaves.update(dt, memoriesVis > 0.45 && !this.isSealed, this.elapsed);
 
     // Trío de acabados solo en Escena 08; se ocultan antes de que la blanca baje (p < 0.958)
     const enterFan = smoothstep(0.895, 0.935, this.currentProgress);
