@@ -333,9 +333,9 @@ export class ExperienceEngine {
         ? -0.82
         : -1.06;
 
-    // Constelación de recuerdos + ondas NFC (solo cuando la tarjeta ya está cerrada en Escena 05)
+    // Constelación de recuerdos + ondas NFC (empiezan a salir al asentarse la banda inferior)
     const memoriesVis =
-      smoothstep(0.555, 0.595, this.currentProgress) *
+      smoothstep(0.535, 0.585, this.currentProgress) *
       (1 - smoothstep(0.635, 0.665, this.currentProgress));
     this.memories.group.position.copy(this.heroCard.group.position);
     this.memories.update(dt, memoriesVis, this.isSealed, this.elapsed);
